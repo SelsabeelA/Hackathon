@@ -1,6 +1,6 @@
 """Run an off-the-shelf detector on clips and measure detection + warning time.
 
-Clips must be named <lighting>_<weather>_<n>.<ext> (e.g. night_rain_2.mp4).
+Still images (.jpg/.png) count as 1-frame clips. Clips must be named <lighting>_<weather>_<n>.<ext> (e.g. night_rain_2.mp4).
 Usage:
   python eval/run_eval.py --clips path/to/synthetic --out results/synthetic.csv
   python eval/run_eval.py --clips path/to/real      --out results/real.csv
@@ -20,6 +20,13 @@ from ultralytics import YOLO
 
 # COCO animal classes: bird..giraffe
 ANIMALS = set(range(14, 24))
+
+IMG = {".jpg", ".jpeg", ".png"}
+
+def process_image(model, path, conf):
+    r = model(cv2.imread(str(path)), verbose=False, conf=conf)[0]
+    hit = any(int(b.cls) in ANIMALS for b in r.boxes)
+    return dict(frames=1, detect_rate=float(hit), t_first=0.0 if hit else None, t_cross=None)
 
 def process(model, path, road_y, step, conf):
     cap = cv2.VideoCapture(str(path))
@@ -61,9 +68,10 @@ def main():
     model = YOLO(a.model)
     rows = []
     for p in sorted(pathlib.Path(a.clips).glob("*")):
-        if p.suffix.lower() not in {".mp4", ".mov", ".avi", ".mkv", ".webm"}: continue
+        if p.suffix.lower() not in {".mp4", ".mov", ".avi", ".mkv", ".webm"} | IMG: continue
         parts = p.stem.split("_")
-        res = process(model, p, a.road_y, a.step, a.conf)
+        res = (process_image(model, p, a.conf) if p.suffix.lower() in IMG
+               else process(model, p, a.road_y, a.step, a.conf))
         if p.stem in labels: res["t_cross"] = labels[p.stem]
         res.update(clip=p.stem, lighting=parts[0], weather=parts[1] if len(parts) > 1 else "")
         res["warning_s"] = (res["t_cross"] - res["t_first"]
