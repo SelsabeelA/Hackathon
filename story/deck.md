@@ -1,13 +1,14 @@
-# Deck outline (Google Slides, name it <TeamName>_Floxland_Track1). Fill <> from real results.
+# Deck (Google Slides). Name: <TeamName>_Floxland_Track1. Numbers are real; keep the caveats.
 
-**Slide 1 Title**: Floxland Stress Test: finding where wildlife detectors fail. One sentence: "We generate the rare footage that detectors need and measure how much warning they give."
+**Slide 1 Title:** Floxland Stress Test: where do wildlife detectors fail? One line: "We simulate the rare conditions detectors never saw and measure when they break."
 
-**Slide 2 Problem**: Animals on roads and rails endanger people and wildlife. Detection models need rare footage (night, rain, fog) that barely exists. Hard because real rare events cannot be collected on demand.
+**Slide 2 Problem:** Animals on roads and rails endanger people and wildlife. Detection models need footage of rare conditions (night, rain, fog) that barely exists, so nobody knows where they fail until it matters. Real rare events cannot be collected on demand.
 
-**Slide 3 Solution**: Wan2.1 video generation (<N> clips, 9 conditions) -> VLM quality filter (Nebius Token Factory, gemma-3-27b) -> YOLO detection -> metrics: detection rate and warning time. Real comparison set: <M> images from <source>. State limits: COCO YOLO has no <species> class (any animal counts), synthetic motion can look unnatural.
+**Slide 3 Solution:** 40 real CC-licensed Eurasian lynx photos (iNaturalist, attribution in data/real/attribution.csv) -> OpenCV simulates 3 lighting x 3 weather conditions (360 images) -> YOLOv8m detector -> detection rate per condition. AI role: Claude wrote and ran the pipeline; YOLOv8 is the detector. Results: real photos 92.5% (37/40); clear day 92%, night+clear 80%, day+rain 70%, night+rain 30%, fog about 85-90%.
+Limits (state them): conditions are SIMULATED on real photos, not generated video or real rain; iNaturalist photos are not camera-trap images; COCO YOLO has no lynx class, so any animal class counts; one image = one trial, small sample.
 
-**Slide 4 Demo**: embed video + repo link https://github.com/SelsabeelA/Hackathon
+**Slide 4 Demo:** embed the video; repo link https://github.com/SelsabeelA/Hackathon
 
-**Slide 5 Impact / next steps**: Teams can test detectors before deployment; Flox could request targeted synthetic data for found weaknesses; next: fine-tune on failure cases, compare with real Flox footage, MegaDetector. Honest note: <sample size>, results are indicative only.
+**Slide 5 Impact and next steps:** Teams can stress-test a detector before deploying it near roads, rails and airports. Flox could use the blind spots found (night + rain) to request targeted data. Next: real rain and fog footage, generated video (Wan2.1) for motion and warning time, a wildlife-specific detector such as MegaDetector, and fine-tuning on the failure cases.
 
-**Slide 6 Team**: names, backgrounds, who did what.
+**Slide 6 Team:** names, backgrounds, who did what.
