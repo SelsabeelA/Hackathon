@@ -32,3 +32,9 @@ venv/
 # os / editor
 .DS_Store
 Thumbs.db
+
+# private keys / credentials
+*.pem
+*.p12
+*credentials*.json
+id_rsa*
