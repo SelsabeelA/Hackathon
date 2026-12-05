@@ -1,0 +1,34 @@
+# secrets
+.env
+*.key
+
+# large files: keep in the shared Drive folder, not in git
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.jpg
+*.jpeg
+*.png
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.blend1
+clips/
+frames/
+raw_data/
+
+# allow small result charts
+!results/*.png
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# os / editor
+.DS_Store
+Thumbs.db
