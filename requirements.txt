@@ -6,3 +6,4 @@ seaborn
 python-dotenv
 huggingface_hub
 streamlit
+pyjwt cryptography
