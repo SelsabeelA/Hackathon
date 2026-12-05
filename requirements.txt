@@ -1,0 +1,7 @@
+ultralytics
+opencv-python
+pandas
+matplotlib
+seaborn
+python-dotenv
+huggingface_hub
