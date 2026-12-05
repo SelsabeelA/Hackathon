@@ -14,7 +14,7 @@ import argparse, csv, pathlib, torch
 from diffusers import AutoencoderKLWan, WanPipeline
 from diffusers.utils import export_to_video
 
-MODEL = "Wan-AI/Wan2.1-T2V-1.3B-Diffusers"
+DEFAULT_MODEL = "Wan-AI/Wan2.1-T2V-1.3B-Diffusers"  # try Wan-AI/Wan2.1-T2V-14B-Diffusers on an H100
 NEG = "static image, blurry, cartoon, painting, text, watermark, deformed, extra limbs"
 
 def main():
@@ -24,12 +24,15 @@ def main():
     ap.add_argument("--clips", type=int, default=1, help="clips per condition")
     ap.add_argument("--frames", type=int, default=49)   # ~3s at 16 fps; must be 4k+1
     ap.add_argument("--steps", type=int, default=30)
+    ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--no_offload", action="store_true", help="keep model on GPU (use on 40GB+ cards)")
     ap.add_argument("--only", default=None, help="e.g. night_rain to run one condition")
     a = ap.parse_args()
 
-    vae = AutoencoderKLWan.from_pretrained(MODEL, subfolder="vae", torch_dtype=torch.float32)
-    pipe = WanPipeline.from_pretrained(MODEL, vae=vae, torch_dtype=torch.bfloat16)
-    pipe.enable_model_cpu_offload()  # keeps VRAM low enough for a 16GB card
+    vae = AutoencoderKLWan.from_pretrained(a.model, subfolder="vae", torch_dtype=torch.float32)
+    pipe = WanPipeline.from_pretrained(a.model, vae=vae, torch_dtype=torch.bfloat16)
+    if a.no_offload: pipe.to("cuda")
+    else: pipe.enable_model_cpu_offload()  # keeps VRAM low enough for a 16GB card
 
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
     for row in csv.DictReader(open(a.matrix, encoding="utf-8")):
