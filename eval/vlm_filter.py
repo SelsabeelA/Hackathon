@@ -7,7 +7,7 @@ Usage:
   python eval/vlm_filter.py --clips path/to/synthetic --species lynx --out results/vlm_filter.csv
 Clip names: <lighting>_<weather>_<n>.mp4 ; a clip passes if the animal is visible in
 at least half of the sampled frames and the style looks like a trail camera.
-Needs NEBIUS_API_KEY in .env.
+Needs NEBIUS_API_TOKEN_KEY (Token Factory) in .env.
 """
 import argparse, base64, json, pathlib, re, urllib.request
 import cv2, pandas as pd
@@ -41,7 +41,7 @@ def main():
     ap.add_argument("--out", default="results/vlm_filter.csv")
     ap.add_argument("--model", default="google/gemma-3-27b-it"); ap.add_argument("--n", type=int, default=4)
     a = ap.parse_args()
-    key = dotenv_values(ROOT / ".env")["NEBIUS_API_KEY"]
+    key = dotenv_values(ROOT / ".env").get("NEBIUS_API_TOKEN_KEY") or dotenv_values(ROOT / ".env")["NEBIUS_API_KEY"]
     q = (f'Answer with JSON only: {{"animal_visible": true/false, "is_{a.species}": true/false, '
          f'"trail_camera_style": true/false, "on_or_near_road": true/false}}. '
          f"Does this frame show a {a.species}?")
