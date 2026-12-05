@@ -3,6 +3,7 @@ Usage: python generation/generate_space.py --only night_rain --clips 1 --out syn
 Slow and rate-limited (shared GPU queue). Clips are saved as <lighting>_<weather>_<n>.mp4."""
 import argparse, csv, pathlib, shutil
 from gradio_client import Client
+from dotenv import dotenv_values
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--space", default="fffiloni/Wan2.1"); ap.add_argument("--matrix", default="data/scenario_matrix.csv")
@@ -10,7 +11,7 @@ ap.add_argument("--out", default="synthetic"); ap.add_argument("--clips", type=i
 ap.add_argument("--only", default=None)
 a = ap.parse_args()
 out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
-client = Client(a.space, verbose=False)
+client = Client(a.space, token=dotenv_values('.env').get('HF_TOKEN') or None, verbose=False)
 for row in csv.DictReader(open(a.matrix, encoding="utf-8")):
     name = f"{row['lighting']}_{row['weather']}"
     if a.only and a.only != name: continue
