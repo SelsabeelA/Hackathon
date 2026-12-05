@@ -10,7 +10,7 @@ ANIMALS = set(range(14, 24))  # COCO animal classes
 
 st.set_page_config(page_title="Floxland Stress Test", layout="wide")
 st.title("Floxland Stress Test")
-st.caption("Where does an off-the-shelf wildlife detector break? 40 real lynx photos (iNaturalist, CC-licensed) "
+st.caption("Where does an off-the-shelf wildlife detector break? 40 real photos of wild cats of genus Lynx (bobcat, Canada, Eurasian and Iberian lynx; iNaturalist, CC-licensed) "
            "with SIMULATED lighting and weather (OpenCV), tested with YOLOv8m. Simulated conditions are not real rain or fog.")
 
 syn = pd.read_csv(R / "synthetic.csv") if (R / "synthetic.csv").exists() else None

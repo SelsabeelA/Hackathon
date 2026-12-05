@@ -1,7 +1,8 @@
-# Voiceover (about 55 s). All numbers come from results/real.csv and results/synthetic.csv.
+# Voiceover (about 55 s). Numbers from results/real.csv and results/synthetic.csv.
+(The video demo/floxland_demo.mp4 already has a synthetic voice reading this; re-record with your own voice if you prefer.)
 
-1. (0-8s) "Flox protects wildlife and people near roads. But footage of rare events, like a lynx crossing a road at night in the rain, is almost impossible to collect. So how do you know where your detector fails?"
-2. (8-20s) "We built Floxland, a stress test. We took 40 real lynx photos and used computer vision to simulate three lighting conditions, day, dusk and night, and three weather conditions, clear, rain and fog. That gave us 360 test images."
-3. (20-32s) "We ran an off-the-shelf detector, YOLOv8, on every image. On the original real photos it found the animal 92 percent of the time."
-4. (32-46s) "But under simulated night and rain, detection drops to just 30 percent. Fog barely matters. Rain is the real blind spot."
-5. (46-56s) "Floxland turns simulated conditions into a stress test. Before a detector is deployed near a road, you can find its blind spots and generate exactly the data needed to fix them."
+1. "Flox keeps wildlife and people safe near roads. But footage of a lynx crossing at night in the rain is almost impossible to collect. So where does a detector fail?"
+2. "We took forty real photos of lynx and bobcats and simulated day, dusk and night, in clear weather, rain and fog. That's three hundred sixty test images."
+3. "An off the shelf detector found the animal 98 percent of the time on the real photos. Fog barely matters, but rain is a real blind spot."
+4. "Same photo, same detector. In clear daylight, the animal is found. At night in the rain, it's missed. Across all photos, detection drops to 28 percent."
+5. "Floxland turns simulated conditions into a stress test, so teams can find a detector's blind spots before deploying it near roads. Next step: real rain and fog footage."
